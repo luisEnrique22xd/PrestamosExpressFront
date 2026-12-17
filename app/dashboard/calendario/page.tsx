@@ -10,7 +10,25 @@ import { useRouter } from 'next/navigation';
 export default function CalendarioCobranza() {
   const router = useRouter();
   const hoy = new Date();
+  const irMesAnterior = () => {
+    if (mesActual === 0) {
+      setMesActual(11);
+      setAnioActual(a => a - 1);
+    } else {
+      setMesActual(m => m - 1);
+    }
+    setSelectedDate(null);
+  };
 
+  const irMesSiguiente = () => {
+    if (mesActual === 11) {
+      setMesActual(0);
+      setAnioActual(a => a + 1);
+    } else {
+      setMesActual(m => m + 1);
+    }
+    setSelectedDate(null);
+  };
   const [mesActual, setMesActual] = useState(hoy.getMonth());
   const [anioActual, setAnioActual] = useState(hoy.getFullYear());
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -72,10 +90,17 @@ export default function CalendarioCobranza() {
           <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-2">Gestión de Abonos Programados</p>
         </div>
 
-        <div className="flex bg-slate-100 p-1 md:p-2 rounded-xl md:rounded-2xl border border-slate-200">            <button onClick={() => setMesActual(m => m - 1)} className="p-2 hover:bg-white rounded-xl text-slate-400 hover:text-[#0047AB] transition-all"><ChevronLeft size={22} /></button>
-          <span className="font-black text-slate-700 self-center px-8 text-[10px] uppercase tracking-[0.3em]">{nombreMes} {anioActual}</span>
-          <button onClick={() => setMesActual(m => m + 1)} className="p-2 hover:bg-white rounded-xl text-slate-400 hover:text-[#0047AB] transition-all"><ChevronRight size={22} /></button>
-        </div>
+        <div className="flex bg-slate-100 p-1 md:p-2 rounded-xl md:rounded-2xl border border-slate-200">
+  <button onClick={irMesAnterior} className="p-2 hover:bg-white rounded-xl text-slate-400 hover:text-[#0047AB] transition-all">
+    <ChevronLeft size={22} />
+  </button>
+  <span className="font-black text-slate-700 self-center px-8 text-[10px] uppercase tracking-[0.3em]">
+    {nombreMes} {anioActual}
+  </span>
+  <button onClick={irMesSiguiente} className="p-2 hover:bg-white rounded-xl text-slate-400 hover:text-[#0047AB] transition-all">
+    <ChevronRight size={22} />
+  </button>
+</div>
       </div>
 
         <div className="grid grid-cols-7 gap-2 md:gap-6 mb-4 md:mb-8">
@@ -186,8 +211,8 @@ export default function CalendarioCobranza() {
                   </div>
                   <div className="text-right">
                     <p className={`text-[8px] font-black uppercase px-2 py-1 rounded-md mb-2 w-fit ml-auto ${cobro.estatus === 'pagado'
-                        ? (cobro.con_penalizacion ? 'bg-yellow-500/20 text-yellow-500' : 'bg-emerald-500/20 text-emerald-400')
-                        : 'bg-red-500/20 text-red-500'
+                      ? (cobro.con_penalizacion ? 'bg-yellow-500/20 text-yellow-500' : 'bg-emerald-500/20 text-emerald-400')
+                      : 'bg-red-500/20 text-red-500'
                       }`}>
                       {cobro.estatus === 'pagado' && cobro.con_penalizacion ? 'Pagado c/ Mora' : cobro.estatus}
                     </p>
